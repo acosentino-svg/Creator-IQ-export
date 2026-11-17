@@ -6,6 +6,7 @@ from datetime import date, timedelta
 import pandas as pd
 import streamlit as st
 
+from boosting_activity.brand import WAYFAIR_PURPLE
 from common import get_config, render_mode_badge
 from creatoriq_dashboard.boosting_cache import clear_boosting_warehouse
 from creatoriq_dashboard.boosting_data_access import sync_and_store_boosting_content
@@ -47,6 +48,11 @@ def render_sidebar_filters() -> dict:
 
 
 def render_boosting_activity_sidebar() -> dict:
+    st.sidebar.markdown(
+        f'<p style="color:{WAYFAIR_PURPLE};font-weight:700;font-size:1.05rem;margin-bottom:0;">Wayfair</p>'
+        '<p style="color:#5A1278;font-size:0.82rem;margin-top:0.15rem;">Boosting · Active Creator Report</p>',
+        unsafe_allow_html=True,
+    )
     render_mode_badge()
     config = get_config()
 

@@ -12,6 +12,7 @@ from creatoriq_dashboard.boosting_scorecard import (
     compute_creator_movement,
     program_trend_series,
 )
+from boosting_activity.brand import WAYFAIR_PURPLE, WAYFAIR_PURPLE_DARK
 from common import get_config
 
 
@@ -37,7 +38,20 @@ def render_retention_tab() -> None:
             col.metric(segment, f"{int(row.iloc[0]['creators']):,}")
 
     if not trends.empty and "retention_rate" in trends.columns:
-        fig = px.line(trends, x="month_label", y="retention_rate", markers=True, title="Monthly retention")
+        fig = px.line(
+            trends,
+            x="month_label",
+            y="retention_rate",
+            markers=True,
+            title="Monthly retention",
+            color_discrete_sequence=[WAYFAIR_PURPLE],
+        )
+        fig.update_traces(line=dict(width=3))
+        fig.update_layout(
+            title_font_color=WAYFAIR_PURPLE_DARK,
+            plot_bgcolor="rgba(0,0,0,0)",
+            paper_bgcolor="rgba(0,0,0,0)",
+        )
         st.plotly_chart(fig, use_container_width=True)
 
     cohorts = build_cohort_retention(content)

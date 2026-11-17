@@ -5,6 +5,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from boosting_activity.brand import CHART_COLORS, WAYFAIR_PURPLE_DARK, WAYFAIR_PURPLE_LIGHT
 from creatoriq_dashboard.active_creator_report_kpis import compute_active_creator_overview
 from creatoriq_dashboard.boosting_selection_upload import load_boosting_selections, summarize_selections
 
@@ -64,17 +65,25 @@ def render_report_overview(
         tx_col = chart_df.get("transactions_in_range", chart_df.get("order_count", 0)).fillna(0)
 
         fig = go.Figure()
-        fig.add_bar(name="Posts", x=chart_df["label"], y=posts_col, marker_color="#3b82f6")
-        fig.add_bar(name="Links", x=chart_df["label"], y=links_col, marker_color="#10b981")
-        fig.add_bar(name="Transactions", x=chart_df["label"], y=tx_col, marker_color="#f59e0b")
+        fig.add_bar(name="Posts", x=chart_df["label"], y=posts_col, marker_color=CHART_COLORS["posts"])
+        fig.add_bar(name="Links", x=chart_df["label"], y=links_col, marker_color=CHART_COLORS["links"])
+        fig.add_bar(name="Transactions", x=chart_df["label"], y=tx_col, marker_color=CHART_COLORS["transactions"])
         fig.update_layout(
             barmode="group",
             height=420,
             margin=dict(l=20, r=20, t=40, b=120),
             xaxis_tickangle=-45,
             legend=dict(orientation="h", yanchor="bottom", y=1.02),
-            title="Top 25 creators — posts, links, transactions (activity window)",
+            title=dict(
+                text="Top 25 creators — posts, links, transactions (activity window)",
+                font=dict(color=WAYFAIR_PURPLE_DARK, size=16),
+            ),
+            font=dict(color="#333333"),
+            plot_bgcolor="rgba(0,0,0,0)",
+            paper_bgcolor="rgba(0,0,0,0)",
         )
+        fig.update_xaxes(showgrid=False)
+        fig.update_yaxes(gridcolor=WAYFAIR_PURPLE_LIGHT, gridwidth=1, zerolinecolor=WAYFAIR_PURPLE_LIGHT)
         st.plotly_chart(fig, use_container_width=True)
 
     return ov
